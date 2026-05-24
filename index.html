@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuurul Qur'aan - Akhriska, Dhageysiga iyo Tafsiirka Qur'aanka</title>
+    <meta name="description" content="Nuurul Qur'aan waa madal lagu barto Qur'aanka Kariimka, Adkaarta maalinlaha ah, iyo Tasbiixda. Ku nuurso akhriska iyo dhageysiga kalimadaha Alle.">
+    <meta name="keywords" content="Quran, Somali Quran, Tafsiir, Adkaar, Nuurul Quran, Akhris Quran, Dhageysi Quran">
+    <meta name="author" content="Eng. Asma Hussein Ahmed">
+    
+    <!-- Open Graph (Facebook/WhatsApp Preview) -->
+    <meta property="og:title" content="Nuurul Qur'aan - Official Platform">
+    <meta property="og:description" content="Barashada Qur'aanka waa furaha guusha adduunka iyo aakhirada.">
+    <meta property="og:image" content="https://nuurulquran.netlify.app/og-image.jpg">
+    <meta property="og:url" content="https://nuurulquran.netlify.app">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Nuurul Qur'aan",
+      "url": "https://nuurulquran.netlify.app",
+      "description": "Madal loogu talagalay barashada iyo dhageysiga Qur'aanka Kariimka ah.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://nuurulquran.netlify.app/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+        <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        
+        <h1>Nuurul Qur'aan</h1>
+        <p>Barashada Qur'aanka waa furaha guusha adduunka iyo aakhirada. Ku nuurso akhriska iyo dhageysiga kalimadaha Alle.</p>
+        
+        <div class="hero-buttons">
+            <!-- Badhanka 1aad -->
+            <a href="#surahs" class="btn-primary">
+                <i class="fas fa-book-open"></i> Bilow Akhriska
+            </a>
+            <!-- Badhanka 2aad -->
+            <a href="#adkaar" class="btn-secondary">
+                <i class="fas fa-hands-praying"></i> Adkaarta
+            </a>
+            <!-- Last Read Button (Sii soco) -->
+            <a href="javascript:void(0)" id="last-read-btn" class="btn-secondary" style="display:none; border-color: #d4af37; color: #d4af37;" onclick="continueReading()">
+                <i class="fas fa-bookmark"></i> Sii soco: <span id="last-surah-name"></span>
+            </a>
+        </div>
+    </div>
+</header>
+
+   <!-- Daily Ayah Section -->
+   <section id="daily-ayah-container" class="container">
+       <div class="daily-ayah-card">
+           <div class="daily-badge">Aayadda Maalinta</div>
+           <p id="daily-arabic" class="arabic-text-main"></p>
+           <p id="daily-somali" class="somali-text-main"></p>
+           <div id="daily-info" class="daily-info"></div>
+       </div>
+   </section>
+
+   <!-- Navbar oo lagu daray Dark Mode Toggle -->
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-mosque mosque-icon"></i> Nuurul <span>Qur'aan</span>
+    </div>
+    
+    <div class="nav-right">
+        <div class="search-container">
+            <input type="text" id="surahSearch" placeholder="Raadi Suurad..." onkeyup="searchSurah()">
+            <button id="fav-filter-btn" onclick="toggleFavFilter()" title="Keliya jecel">
+                <i class="far fa-heart"></i>
+            </button>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#"><i class="fas fa-home"></i> Hoyga</a></li>
+            <li><a href="#surahs"><i class="fas fa-book-open"></i> Tafsiir</a></li>
+            <li><a href="#adkaar"><i class="fas fa-pray"></i> Adkaar</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            
+            <li class="mode-toggle">
+                <i class="fas fa-moon" id="theme-icon" onclick="toggleTheme()" style="cursor: pointer; color: #d4af37; font-size: 1.2rem; margin: 0 10px;"></i>
+            </li>
+            <li id="user-display"><button class="btn-login" onclick="toggleModal('login-modal')">Login</button></li>
+        </ul>
+        
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+    <!-- Qaybta Adkaarta oo la Qurxiyey -->
+<section id="adkaar" class="container">
+    <div class="section-title">
+        <i class="fas fa-pray"></i> Adkaarta & Ducooyinka
+    </div>
+    
+    <div class="adkaar-main-card">
+        <!-- Qaybta Badhamada (Tabs) -->
+        <div class="adkaar-header">
+            <button class="adkar-tab-btn" onclick="showAdkar('subax', this)">
+                <i class="fas fa-sun"></i> Subaxda
+            </button>
+            <button class="adkar-tab-btn" onclick="showAdkar('galabta', this)">
+                <i class="fas fa-moon"></i> Galabta
+            </button>
+            <button class="adkar-tab-btn" onclick="showAdkar('hurdo', this)">
+                <i class="fas fa-bed"></i> Hurdada
+            </button>
+            <button class="adkar-tab-btn" onclick="showAdkar('duco', this)">
+                <i class="fas fa-heart"></i> Ducooyinka
+            </button>
+        </div>
+
+        <!-- Meesha ay Ducooyinka ka soo muuqanayaan -->
+        <div id="adkar-display-box" class="adkar-content-area">
+            <div class="empty-state">
+                <i class="fas fa-hand-holding-heart fa-3x"></i>
+                <p>Dooro mid ka mid ah qaybaha kor ku yaal si aad u akhrisatid adkaarta.</p>
+            </div>
+        </div>
+    </div>
+</section>
+        
+        <div class="tasbeeh-master-card">
+    <!-- Qaybta Display-ga (Sida Screen-ka) -->
+    <div class="tasbeeh-display">
+        <div class="display-header">
+            <i class="fas fa-mosque"></i>
+            <span>Tasbiixda Elektrooniga ah</span>
+        </div>
+        
+        <h2 id="current-dhikir">Dooro Tasbiix</h2>
+        <p id="arabic-dhikir" class="arabic-glow"></p>
+        
+        <div class="counter-number-box">
+            <span id="counter-value">0</span>
+        </div>
+
+        <div class="display-footer">
+            <button class="count-btn-main" onclick="updateCounter(null, null, true)">
+                <i class="fas fa-fingerprint"></i> TAABO (COUNT)
+            </button>
+        </div>
+    </div>
+
+    <!-- Qaybta Badhamada (Grid-ka) -->
+    <div class="tasbeeh-grid">
+        <button class="dhikir-btn" onclick="updateCounter('Subxaanallaah', 'سُبْحَانَ اللَّهِ')">Subxaanallaah</button>
+        <button class="dhikir-btn" onclick="updateCounter('Alxamdulillaah', 'الْحَمْدُ لِلَّهِ')">Alxamdulillaah</button>
+        <button class="dhikir-btn" onclick="updateCounter('Allaahu Akbar', 'اللَّهُ أَكْبَرُ')">Allaahu Akbar</button>
+        <button class="dhikir-btn" onclick="updateCounter('Laa ilaaha illallaah', 'لَا إِلَهَ إِلَّا اللَّهُ')">Laa ilaaha illallaah</button>
+        <button class="dhikir-btn" onclick="updateCounter('Astagfurullaah', 'أَسْتَغْفِرُ اللَّهَ')">Astagfurullaah</button>
+        <button class="dhikir-btn" onclick="updateCounter('Laa xawla wala quwata illa billah', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ')">Laa xawla...</button>
+        <button class="dhikir-btn" onclick="updateCounter('Allahumma salli wa Sallim cala nabiyina Muxammad', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ')">Salli ala Nabi</button>
+    </div>
+
+    <!-- Badhanka Reset -->
+    <div class="tasbeeh-footer">
+        <button class="reset-btn-modern" onclick="resetCounter()">
+            <i class="fas fa-sync-alt"></i> Dib u bilaaw (Reset)
+        </button>
+    </div>
+</div>
+
+        
+    </section>
+
+    <!-- Quran Section -->
+    <section id="surahs" class="container">
+        <div class="section-title">Akhriska, Dhageysiga & Tafsiirka</div>
+        <div class="surah-grid" id="surah-list">
+            <!-- Xogta API-ga ayaa halkan imanaysa -->
+        </div>
+    </section>
+
+    
+        <footer id="contact" class="main-footer">
+    <div class="footer-container">
+        <!-- Qaybta 1aad: Info -->
+        <div class="footer-box info-section">
+            <div class="footer-logo">
+                <i class="fas fa-mosque mosque-icon"></i> Nuurul <span>Qur'aan</span>
+            </div>
+            <p>Madal loogu talagalay barashada iyo dhageysiga Qur'aanka Kariimka ah, annagoo adeegsanayna tignoolajiyada ugu casrisan.</p>
+            <div class="footer-contact-details">
+                <p><i class="fas fa-phone-alt"></i> +252614698349</p>
+                <p><i class="fas fa-envelope"></i> asmaqalihussein@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Mogadishu, Somalia</p>
+            </div>
+        </div>
+
+        <!-- Qaybta 2aad: Quick Links -->
+        <div class="footer-box links-section">
+            <h3>Xiriirinta Degdega</h3>
+            <ul>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Hoyga</a></li>
+                <li><a href="#surahs"><i class="fas fa-chevron-right"></i> Akhriska & Tafsiirka</a></li>
+                <li><a href="#adkaar"><i class="fas fa-chevron-right"></i> Adkaarta Maalinlaha</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Qaybta 3aad: WhatsApp Form -->
+        <div class="footer-box wa-form-section">
+            <h3>Farriin Toos ah (WhatsApp)</h3>
+            <div class="wa-footer-form">
+                <input type="text" id="waNameFooter" placeholder="Magacaaga">
+                <textarea id="waMsgFooter" placeholder="Farriintaada halkan ku qor..." rows="2"></textarea>
+                <button type="button" onclick="sendWhatsAppFooter()">
+                    <i class="fab fa-whatsapp"></i> Dir Farriinta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Qaybta ugu dambaysa: Copyright -->
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2026 <span>Nuurul Qur'aan</span>. Xuquuqda way dhowrantahay.</p>
+            <p class="designer-text">Designed with <i class="fas fa-heart"></i> by <b>Eng. Asma Hussein Ahmed</b></p>
+        </div>
+    </div>
+</footer>
+    <!-- Reading Modal -->
+    <div id="read-modal" class="modal">
+        <div class="modal-content full-screen">
+            <div class="modal-header-fixed">
+                <!-- Reading Progress Bar -->
+                <div id="reading-progress-container" style="width: 100%; height: 5px; background: rgba(0,0,0,0.1);">
+                    <div id="reading-progress-bar" style="width: 0%; height: 100%; background: #d4af37; transition: width 0.1s ease;"></div>
+                </div>
+                <span class="close-modal" onclick="toggleModal('read-modal')">&times; Ka Bax (Exit)</span>
+            </div>
+            <div id="quran-text" class="quran-read-area"></div>
+        </div>
+    </div>
+
+
+<!-- Login Modal Casri ah -->
+<div id="login-modal" class="modal">
+    <div class="modal-login-content modern-login">
+        <span class="close-modal" onclick="toggleModal('login-modal')">&times;</span>
+        
+        <div class="login-brand">
+            <i class="fas fa-lock-open"></i>
+            <h2>Soo Gal</h2>
+            <p>Geli Email-kaaga ama Magacaaga si aad u sii wadato</p>
+        </div>
+        
+        <!-- Meesha Ciladda lagu muujinayo (No Alert) -->
+        <div id="login-error" class="error-message"></div>
+
+        <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input type="email" id="user-email" placeholder="Email-kaaga ama Magacaaga">
+        </div>
+
+        <div class="input-field">
+            <i class="fas fa-key"></i>
+            <input type="password" id="user-pass" placeholder="Password-kaaga">
+        </div>
+
+        <button class="auth-btn" onclick="handleAuth()">
+            Gali Bogga <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="login-footer">
+            Ma haysatid account? <a href="#">Is-diiwaangeli</a>
+        </div>
+    </div>
+</div>
+    <!-- Audio Player -->
+   <div class="audio-player" id="player-bar" style="display: none;">
+    <div class="player-info">
+        <b id="now-playing">Diyaar...</b><br>
+        <small id="reciter-name">Sheekh</small> <!-- Hubi in safkani jiro -->
+    </div>
+    <audio id="main-audio" controls></audio>
+    <button onclick="closePlayer()" class="close-player">X</button>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
